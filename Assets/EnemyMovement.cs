@@ -6,19 +6,32 @@ public class EnemyMovement : MonoBehaviour
     public Transform B;
     public Transform target;
     public float movespeed;
+
+
+    public GameObject bulletPrefab;
+    public Transform playerTarget;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         target = A;
+        InvokeRepeating("shootBullet", 1f, 3f);
+       
     }
-
+    void shootBullet()
+    {
+        GameObject s = Instantiate(bulletPrefab, this.transform.position, Quaternion.identity);
+        s.GetComponent<Bullet>().target = playerTarget;
+    }
     // Update is called once per frame
     void Update()
     {
         
     }
+
     private void FixedUpdate()
     {
+        
         this.transform.position = 
             Vector2.MoveTowards(this.transform.position, 
             target.transform.position, movespeed * Time.fixedDeltaTime);

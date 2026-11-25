@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PLayer : MonoBehaviour
 {
@@ -12,12 +13,20 @@ public class PLayer : MonoBehaviour
     public bool isjumping = false;
     Transform scale;
     public Animator animator;
+
+    public Image healthbar;
+    float maxHealth = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        InvokeRepeating("sethealth", 1f, 3f);
+    }
+    void sethealth()
+    {
+        maxHealth = maxHealth - 0.10f;
+        healthbar.fillAmount = maxHealth;
         
     }
-
     // Update is called once per frame
     void Update()
     {
