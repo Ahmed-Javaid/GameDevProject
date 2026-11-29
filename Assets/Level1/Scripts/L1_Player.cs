@@ -2,40 +2,50 @@ using UnityEngine.InputSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class L1_PLayer : MonoBehaviour
+public class L1_Player : MonoBehaviour
 {
    
     public Rigidbody2D rb;
     public float horizontal;
     public float movespeed;
     public float jumpforce;
-    public bool jump = false;
-    public bool isjumping = false;
+    public bool jump=false;
+    public bool isjumping=false;
     Transform scale;
     public Animator animator;
-
-    public Image healthbar;
-    float maxHealth = 1;
+    private PlayerInput playerInput;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InvokeRepeating("sethealth", 1f, 3f);
+       playerInput=GetComponent<PlayerInput>();
     }
-    void sethealth()
-    {
-        maxHealth = maxHealth - 0.10f;
-        healthbar.fillAmount = maxHealth;
-        
-    }
+   
     // Update is called once per frame
     void Update()
     {
-        horizontal = Input.GetAxisRaw("Horizontal");
-        if (Input.GetKey(KeyCode.Space) && isjumping == false )
+        // horizontal = Input.GetAxisRaw("Horizontal");
+        // if (Input.GetKey(KeyCode.Space) && isjumping == false )
+        // {
+        //     jump = true;
+        //     animator.SetTrigger("Jump");
+        // }
+        if(playerInput.actions.FindAction("Jump").WasReleasedThisFrame() && rb.linearVelocity.y>0)
         {
-            jump = true;
-            animator.SetTrigger("Jump");
+            rb.linearVelocity=new Vector2(rb.linearVelocity.x,rb.linearVelocity.y*0.5f);
         }
+    }
+    public void OnMove(InputValue v)
+    {
+        Vector2 input=v.Get<Vector2>();   
+        horizontal=input.x;                   
+    }
+    public void OnJump(InputValue v)
+    {
+         if(isjumping==false)                     
+         {
+           jump=true;              
+           animator.SetTrigger("Jump");
+         }
     }
     private void FixedUpdate()
     {
