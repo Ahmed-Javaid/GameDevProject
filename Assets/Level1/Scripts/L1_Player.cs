@@ -14,25 +14,33 @@ public class L1_Player : MonoBehaviour
     Transform scale;
     public Animator animator;
     private PlayerInput playerInput;
+    public int heart;
+    private Vector3 startPosition;
+    public int life;
+    public GameObject killArea;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
        playerInput=GetComponent<PlayerInput>();
+       heart=3;
+       life=3;
+       startPosition=transform.position;
     }
    
     // Update is called once per frame
     void Update()
     {
-        // horizontal = Input.GetAxisRaw("Horizontal");
-        // if (Input.GetKey(KeyCode.Space) && isjumping == false )
-        // {
-        //     jump = true;
-        //     animator.SetTrigger("Jump");
-        // }
+    
         if(playerInput.actions.FindAction("Jump").WasReleasedThisFrame() && rb.linearVelocity.y>0)
         {
             rb.linearVelocity=new Vector2(rb.linearVelocity.x,rb.linearVelocity.y*0.5f);
         }
+    }
+    public void respown()
+    {
+        transform.position=startPosition;
+        heart=3;
+        rb.linearVelocity=new Vector2(0,0);
     }
     public void OnMove(InputValue v)
     {
@@ -46,6 +54,22 @@ public class L1_Player : MonoBehaviour
            jump=true;              
            animator.SetTrigger("Jump");
          }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+       if(collision.gameObject==killArea)
+       {
+          life=life-1;
+          if(life>0)
+          {
+              respown();
+          }
+          else
+          {
+            Debug.Log("Game Over");
+            
+          }
+       }
     }
     private void FixedUpdate()
     {
