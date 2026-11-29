@@ -18,6 +18,7 @@ public class L1_Player : MonoBehaviour
     private Vector3 startPosition;
     public int life;
     public GameObject killArea;
+    public GameObject checkpoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -69,6 +70,11 @@ public class L1_Player : MonoBehaviour
             Debug.Log("Game Over");
             
           }
+       }
+       if(collision.gameObject==checkpoint)
+       {
+          startPosition=transform.position;
+          
        }
     }
     private void FixedUpdate()

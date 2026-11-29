@@ -4421,6 +4421,7 @@ MonoBehaviour:
   heart: 0
   life: 0
   killArea: {fileID: 1909803589}
+  checkpoint: {fileID: 1361958689}
 --- !u!114 &1210070352
 MonoBehaviour:
   m_ObjectHideFlags: 0
