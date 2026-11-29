@@ -1,4 +1,5 @@
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,7 +22,9 @@ public class L1_Player : MonoBehaviour
     public GameObject checkpoint;
     public int coin;
     public int star_coin;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameObject pause;
+    public GameObject resume;
+    // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
        playerInput=GetComponent<PlayerInput>();
@@ -40,6 +43,25 @@ public class L1_Player : MonoBehaviour
         {
             rb.linearVelocity=new Vector2(rb.linearVelocity.x,rb.linearVelocity.y*0.5f);
         }
+    }
+    public void goToPause(){
+        
+        Time.timeScale=0;
+        pause.SetActive(true);
+        resume.SetActive(false);
+    }
+    public void goToResume(){
+        Time.timeScale=1;
+        pause.SetActive(false);
+        resume.SetActive(true);
+    }
+    public void goToRestart(){
+        Time.timeScale=1;
+        SceneManager.LoadScene("Level1");
+    }
+     public void goToMainMenu(){
+        Time.timeScale=1;
+        SceneManager.LoadScene("MainMenu");
     }
     public void respown()
     {
