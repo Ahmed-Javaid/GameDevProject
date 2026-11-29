@@ -14,17 +14,19 @@ public class L1_Player : MonoBehaviour
     Transform scale;
     public Animator animator;
     private PlayerInput playerInput;
-    public int heart;
+    public int Heart;
     private Vector3 startPosition;
-    public int life;
-    public GameObject killArea;
+    public int Life;
+    public GameObject KillArea;
     public GameObject checkpoint;
+    public int coin;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
        playerInput=GetComponent<PlayerInput>();
-       heart=3;
-       life=3;
+       Heart=3;
+       Life=3;
+       coin=0;
        startPosition=transform.position;
     }
    
@@ -40,7 +42,7 @@ public class L1_Player : MonoBehaviour
     public void respown()
     {
         transform.position=startPosition;
-        heart=3;
+        Heart=3;
         rb.linearVelocity=new Vector2(0,0);
     }
     public void OnMove(InputValue v)
@@ -58,10 +60,10 @@ public class L1_Player : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-       if(collision.gameObject==killArea)
+       if(collision.gameObject==KillArea)
        {
-          life=life-1;
-          if(life>0)
+          Life=Life-1;
+          if(Life>0)
           {
               respown();
           }
@@ -76,41 +78,46 @@ public class L1_Player : MonoBehaviour
           startPosition=transform.position;
           
        }
+       if(collision.name.StartsWith("Coin"))
+       {
+          coin=coin+1;
+          Destroy(collision.gameObject);
+       }
     }
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(horizontal * movespeed, rb.linearVelocity.y);
-        if(jump == true)
+        rb.linearVelocity=new Vector2(horizontal*movespeed,rb.linearVelocity.y);
+        if(jump==true)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpforce);
-            jump = false;
+            rb.linearVelocity=new Vector2(rb.linearVelocity.x, jumpforce);
+            jump=false;
         }
         if(horizontal>0 && rb.transform.localScale.x <0)
         {
-            scale = rb.transform;
-            scale.localScale = new Vector3(scale.transform.localScale.x * -1, scale.transform.localScale.y, 1);
-            rb.transform.localScale = scale.localScale;
+            scale=rb.transform;
+            scale.localScale=new Vector3(scale.transform.localScale.x *-1,scale.transform.localScale.y,1);
+            rb.transform.localScale=scale.localScale;
         }
-        if (horizontal < 0 && rb.transform.localScale.x > 0)
+        if (horizontal<0 && rb.transform.localScale.x>0)
         {
-            scale = rb.transform;
-            scale.localScale = new Vector3(scale.transform.localScale.x * -1, scale.transform.localScale.y, 1);
-            rb.transform.localScale = scale.localScale;
+            scale=rb.transform;
+            scale.localScale=new Vector3(scale.transform.localScale.x * -1, scale.transform.localScale.y, 1);
+            rb.transform.localScale=scale.localScale;
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Ground")
+        if (collision.gameObject.tag=="Ground")
         {
-            isjumping = false;
+            isjumping=false;
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if(collision.gameObject.tag == "Ground")
+        if(collision.gameObject.tag=="Ground")
         {
             animator.SetTrigger("Jump");
-            isjumping = true;
+            isjumping=true;
         }
     }
 }
