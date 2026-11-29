@@ -24,6 +24,8 @@ public class L1_Player : MonoBehaviour
     public int star_coin;
     public GameObject pause;
     public GameObject resume;
+    public GameObject gameover;
+    public GameObject victory;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -63,6 +65,10 @@ public class L1_Player : MonoBehaviour
         Time.timeScale=1;
         SceneManager.LoadScene("MainMenu");
     }
+    public void goToLevel2(){
+        Time.timeScale=1;
+        SceneManager.LoadScene("Level2");
+    }
     public void respown()
     {
         transform.position=startPosition;
@@ -94,7 +100,7 @@ public class L1_Player : MonoBehaviour
           else
           {
             Debug.Log("Game Over");
-            
+            gameover.SetActive(true);
           }
        }
        if(collision.gameObject==checkpoint)
