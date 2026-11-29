@@ -20,6 +20,7 @@ public class L1_Player : MonoBehaviour
     public GameObject KillArea;
     public GameObject checkpoint;
     public int coin;
+    public int star_coin;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +28,7 @@ public class L1_Player : MonoBehaviour
        Heart=3;
        Life=3;
        coin=0;
+       star_coin=0;
        startPosition=transform.position;
     }
    
@@ -81,6 +83,11 @@ public class L1_Player : MonoBehaviour
        if(collision.name.StartsWith("Coin"))
        {
           coin=coin+1;
+          Destroy(collision.gameObject);
+       }
+       if(collision.name.StartsWith("StarCoin"))
+       {
+          star_coin=star_coin+1;
           Destroy(collision.gameObject);
        }
     }
