@@ -99,6 +99,7 @@ public class L1_Player : MonoBehaviour
           }
           else
           {
+            Time.timeScale=0;
             Debug.Log("Game Over");
             gameover.SetActive(true);
           }
