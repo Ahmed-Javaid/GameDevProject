@@ -33,6 +33,9 @@ public class L1_Player : MonoBehaviour
     public GameObject heart1;
     public GameObject heart2;
     public GameObject heart3;
+    public GameObject star_block;
+    public GameObject star_coinHidden;
+    public bool blockJumped;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -42,6 +45,7 @@ public class L1_Player : MonoBehaviour
        coin=0;
        star_coin=0;
        startPosition=transform.position;
+       blockJumped=false;
     }
    
     // Update is called once per frame
@@ -180,6 +184,7 @@ public class L1_Player : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
+
         if (collision.gameObject.tag=="Ground")
         {
             isjumping=false;
@@ -200,6 +205,16 @@ public class L1_Player : MonoBehaviour
                 }
                 
             }
+        }
+        if(collision.gameObject==star_block && blockJumped==false)
+        {
+            if(this.transform.position.y<collision.transform.position.y-0.2)
+            {
+                
+               star_coinHidden.SetActive(true);
+               blockJumped=true;
+            }
+           
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
