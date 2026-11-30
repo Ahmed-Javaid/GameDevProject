@@ -89,11 +89,13 @@ public class PlayerHealth : MonoBehaviour
         if (hearts <= 0)
         {
             LoseLife();
+            
         }
 
         else if(hearts > 0)
         {
-            respawn();  
+            respawn();
+            I_timer = I_frames;
         }
 
     }

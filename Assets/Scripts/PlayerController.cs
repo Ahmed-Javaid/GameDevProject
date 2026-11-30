@@ -74,6 +74,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void Bounce(float force)
+    {
+        RB.linearVelocityY = force;
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.gameObject.tag == "Ground")
