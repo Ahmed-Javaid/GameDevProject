@@ -27,6 +27,12 @@ public class L1_Player : MonoBehaviour
     public GameObject gameover;
     public GameObject victory;
     public GameObject Endlantern;
+    public Text lifeHUD;
+    public Text coinHUD;
+    public Text starCoinHUD;
+    public GameObject heart1;
+    public GameObject heart2;
+    public GameObject heart3;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -41,10 +47,32 @@ public class L1_Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-    
+
         if(playerInput.actions.FindAction("Jump").WasReleasedThisFrame() && rb.linearVelocity.y>0)
         {
             rb.linearVelocity=new Vector2(rb.linearVelocity.x,rb.linearVelocity.y*0.5f);
+        }
+        lifeHUD.text="x "+Life;
+        coinHUD.text="x "+coin;
+        starCoinHUD.text=star_coin+"/3";
+        if(Heart == 3)
+        {
+           heart3.SetActive(true);
+           heart2.SetActive(true);
+           heart1.SetActive(true);
+        }
+        else if(Heart == 2)
+        {
+          
+           heart2.SetActive(true);
+           heart3.SetActive(false);
+           heart1.SetActive(true);
+        }
+        else if(Heart == 1)
+        {
+           heart1.SetActive(true);
+           heart2.SetActive(false);
+           heart3.SetActive(false);
         }
     }
     public void goToPause(){

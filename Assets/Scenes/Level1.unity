@@ -3125,7 +3125,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &552122408
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8752,6 +8752,12 @@ MonoBehaviour:
   gameover: {fileID: 504185700}
   victory: {fileID: 1314443465}
   Endlantern: {fileID: 551913931}
+  lifeHUD: {fileID: 454788127}
+  coinHUD: {fileID: 1462584962}
+  starCoinHUD: {fileID: 781527505}
+  heart1: {fileID: 480891510}
+  heart2: {fileID: 659540925}
+  heart3: {fileID: 1124526359}
 --- !u!114 &1210070352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16389,7 +16395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1880277431
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17773,7 +17779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2537379918656354115, guid: 4301240c04c0dcb479902bdab2654b29, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.0000076293945
+      value: -34
       objectReference: {fileID: 0}
     - target: {fileID: 3957505961543690031, guid: 4301240c04c0dcb479902bdab2654b29, type: 3}
       propertyPath: m_Sprite
