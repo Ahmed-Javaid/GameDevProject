@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     private bool isJumping;
     public float jumpforce = 12;
+    public float lastTeleportTime = -10f;
 
     private bool jumpcut;
     public float jumpCutMultiplier = 0.5f; // how much of the upward speed is kept when you release Space
