@@ -93,17 +93,7 @@ public class L1_Player : MonoBehaviour
     {
        if(collision.gameObject==KillArea)
        {
-          Life=Life-1;
-          if(Life>0)
-          {
-              respown();
-          }
-          else
-          {
-            Time.timeScale=0;
-            Debug.Log("Game Over");
-            gameover.SetActive(true);
-          }
+         LifeLost();
        }
        if(collision.gameObject==checkpoint)
        {
@@ -166,6 +156,23 @@ public class L1_Player : MonoBehaviour
         {
             isjumping=false;
         }
+        if(collision.gameObject.tag=="Enemy")
+        {
+            if(this.transform.position.y>collision.transform.position.y+0.3)
+            {
+                Destroy(collision.gameObject);
+                rb.linearVelocity=new Vector2(rb.linearVelocity.x,jumpforce);
+            }
+            else
+            {
+                Heart=Heart-1;
+                if(Heart<=0)
+                {
+                    LifeLost();
+                }
+                
+            }
+        }
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
@@ -173,6 +180,20 @@ public class L1_Player : MonoBehaviour
         {
             animator.SetTrigger("Jump");
             isjumping=true;
+        }
+    }
+    public void LifeLost()
+    {
+        Life=Life-1;
+        if(Life>0)
+        {
+            respown();
+        }
+        else
+        {
+            Time.timeScale=0;
+            Debug.Log("Game Over");
+            gameover.SetActive(true);
         }
     }
 }

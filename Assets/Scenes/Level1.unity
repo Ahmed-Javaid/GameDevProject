@@ -6246,7 +6246,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -14361,7 +14361,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -30.31012, y: -30.929016}
+  m_AnchoredPosition: {x: -30.310059, y: -30.929077}
   m_SizeDelta: {x: -466.171, y: -344.97}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1314443467
@@ -16413,7 +16413,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00012207031, y: -30.929016}
+  m_AnchoredPosition: {x: 0.00012207031, y: -30.929077}
   m_SizeDelta: {x: -405.55, y: -152.28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1880277432
