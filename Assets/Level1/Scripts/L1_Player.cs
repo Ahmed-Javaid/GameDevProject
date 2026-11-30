@@ -36,6 +36,11 @@ public class L1_Player : MonoBehaviour
     public GameObject star_block;
     public GameObject star_coinHidden;
     public bool blockJumped;
+    public AudioSource jump_sound;
+    public AudioSource coin_sound;
+    public AudioSource stomp_block_sound;
+    public AudioSource drown_sound;
+    public AudioSource collision_sound;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -117,14 +122,17 @@ public class L1_Player : MonoBehaviour
     {
          if(isjumping==false)                     
          {
+            jump_sound.Play();
            jump=true;              
            animator.SetTrigger("Jump");
          }
+         
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
        if(collision.gameObject==KillArea)
        {
+         drown_sound.Play();
          LifeLost();
        }
        if(collision.gameObject==checkpoint)
@@ -134,11 +142,13 @@ public class L1_Player : MonoBehaviour
        }
        if(collision.name.StartsWith("Coin"))
        {
+          coin_sound.Play();
           coin=coin+1;
           Destroy(collision.gameObject);
        }
        if(collision.name.StartsWith("StarCoin"))
        {
+            coin_sound.Play();
           star_coin=star_coin+1;
           Destroy(collision.gameObject);
        }
@@ -193,11 +203,13 @@ public class L1_Player : MonoBehaviour
         {
             if(this.transform.position.y>collision.transform.position.y+0.3)
             {
+                stomp_block_sound.Play();
                 Destroy(collision.gameObject);
                 rb.linearVelocity=new Vector2(rb.linearVelocity.x,jumpforce);
             }
             else
             {
+                collision_sound.Play();
                 Heart=Heart-1;
                 if(Heart<=0)
                 {
@@ -210,7 +222,7 @@ public class L1_Player : MonoBehaviour
         {
             if(this.transform.position.y<collision.transform.position.y-0.2)
             {
-                
+                stomp_block_sound.Play();   
                star_coinHidden.SetActive(true);
                blockJumped=true;
             }
