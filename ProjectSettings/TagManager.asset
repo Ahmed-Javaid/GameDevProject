@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Ground
+  - Enemy
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Ground
+  - Player
+  - Enemy
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 74109845
+    locked: 0
+  - name: Midground
+    uniqueID: 727419731
+    locked: 0
+  - name: Platforms
+    uniqueID: 568862135
+    locked: 0
+  - name: Items
+    uniqueID: 28341847
+    locked: 0
+  - name: Enemies
+    uniqueID: 734784979
+    locked: 0
+  - name: Player
+    uniqueID: 2453816789
+    locked: 0
+  - name: Foreground
+    uniqueID: 3409670235
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
