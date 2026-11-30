@@ -26,6 +26,7 @@ public class L1_Player : MonoBehaviour
     public GameObject resume;
     public GameObject gameover;
     public GameObject victory;
+    public GameObject Endlantern;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -119,6 +120,24 @@ public class L1_Player : MonoBehaviour
           star_coin=star_coin+1;
           Destroy(collision.gameObject);
        }
+        if(collision.gameObject==Endlantern)
+         {
+            if(star_coin>=3)
+            {
+               Time.timeScale=0;
+               victory.SetActive(true);
+               gameover.SetActive(false);
+               PlayerPrefs.SetInt("Level1Done",1);
+               PlayerPrefs.Save();
+            }
+            else
+            {
+               Time.timeScale=0;
+               gameover.SetActive(true);
+               victory.SetActive(false);
+            }
+            
+         }
     }
     private void FixedUpdate()
     {
