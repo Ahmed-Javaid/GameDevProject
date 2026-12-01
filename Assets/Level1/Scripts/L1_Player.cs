@@ -48,6 +48,10 @@ public class L1_Player : MonoBehaviour
     public bool sprout_blockjumped;
     public bool big;
     public float stomp_height=0.3f;
+    public GameObject sprout_HUD;
+    public GameObject coin_block;
+    public GameObject coin_Hidden;
+    public bool coin_blockjumped;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -59,6 +63,7 @@ public class L1_Player : MonoBehaviour
        sprout_blockjumped=false;
        blockJumped=false;
        big=false;
+         coin_blockjumped=false;
     }
 
    
@@ -93,6 +98,14 @@ public class L1_Player : MonoBehaviour
         }
         score=(coin*50)+(star_coin*150);
         scoreHUD.text="Score: "+score;
+        if(big==true)
+        {
+              sprout_HUD.SetActive(true);
+          }
+          else
+          {
+                sprout_HUD.SetActive(false);
+        }
 
     }
     public void goToPause(){
@@ -275,6 +288,16 @@ public class L1_Player : MonoBehaviour
                  stomp_block_sound.Play();   
                sprout_Hidden.SetActive(true);
                sprout_blockjumped=true;
+            }
+           
+        }
+        if(collision.gameObject==coin_block && coin_blockjumped==false)
+        {
+            if(this.transform.position.y<collision.transform.position.y-0.2)
+            {
+                stomp_block_sound.Play();   
+                coin_Hidden.SetActive(true);
+                coin_blockjumped=true;
             }
            
         }
