@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - Exit
   - Beacon
+  - Moonboots
   layers:
   - Default
   - TransparentFX

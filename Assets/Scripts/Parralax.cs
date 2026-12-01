@@ -17,6 +17,7 @@ public class Parralax : MonoBehaviour
     private void LateUpdate() // learned this while looking up how to apply parralax, this function runs AFTER all updated calls. It adds to the feel of parralax
     {
         Vector3 camMove = cam.position - camStart;
+
         transform.position = startPos + new Vector3(camMove.x * factor, camMove.y, 0);
     }
 

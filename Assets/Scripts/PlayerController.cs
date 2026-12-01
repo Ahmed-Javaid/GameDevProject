@@ -14,6 +14,13 @@ public class PlayerController : MonoBehaviour
 
     private float moveInput;
 
+    //Moonboots Variables
+    public float bootsDuration = 10;
+    public float bootsTimer;
+    public float bootsJumpMultiplier = 1.22f;
+    public float bootsFallMultiplier = 0.5f;
+    public float normalGravity; 
+
 
 
 
@@ -23,11 +30,33 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         RB = GetComponent<Rigidbody2D>(); // its going to be attached to pip so getting it directly, rather drag and drop
+        normalGravity = RB.gravityScale;
     }
 
     private void FixedUpdate()
     {
         RB.linearVelocity = new Vector2(moveInput * movespeed, RB.linearVelocity.y);
+
+        //moonboots
+        if (bootsTimer > 0)
+        {
+            if (isJumping == true)
+            {
+                RB.linearVelocity = new Vector2(RB.linearVelocity.x, jumpforce * bootsJumpMultiplier);
+                isJumping = false;
+            }
+
+            if (bootsTimer > 0 && RB.linearVelocityY < 0) // if pip is falling
+            {
+                RB.gravityScale = normalGravity * bootsFallMultiplier;
+            }
+
+            else
+                RB.gravityScale = normalGravity;
+
+        }
+        else
+            RB.gravityScale = normalGravity;
 
         if (isJumping == true)
         {
@@ -50,6 +79,11 @@ public class PlayerController : MonoBehaviour
         {
             transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, 1);
         }
+
+       
+
+
+
 
     }
 
@@ -74,6 +108,18 @@ public class PlayerController : MonoBehaviour
             }
    
         }
+
+        // for moonboots
+        if (bootsTimer > 0)
+        {
+            bootsTimer -= Time.deltaTime;
+
+        }
+    }
+
+    void ActivateMoonBoots()
+    {
+        bootsTimer = bootsDuration;   
     }
 
     public void Bounce(float force)
@@ -94,6 +140,15 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.tag == "Ground")
         {
             isGrounded = false;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.tag == "MoonBoots")
+        {
+            ActivateMoonBoots();
+            Destroy(collision.gameObject);
         }
     }
 }
