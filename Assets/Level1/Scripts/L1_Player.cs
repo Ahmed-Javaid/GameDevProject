@@ -14,7 +14,7 @@ public class L1_Player : MonoBehaviour
     public bool isjumping=false;
     Transform scale;
     public Animator animator;
-    private PlayerInput playerInput;
+    public PlayerInput playerInput;
     public int Heart;
     private Vector3 startPosition;
     public int Life;
@@ -41,10 +41,11 @@ public class L1_Player : MonoBehaviour
     public AudioSource stomp_block_sound;
     public AudioSource drown_sound;
     public AudioSource collision_sound;
+    public int score;
+    public Text scoreHUD;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
-       playerInput=GetComponent<PlayerInput>();
        Heart=3;
        Life=3;
        coin=0;
@@ -53,7 +54,6 @@ public class L1_Player : MonoBehaviour
        blockJumped=false;
     }
    
-    // Update is called once per frame
     void Update()
     {
 
@@ -83,6 +83,9 @@ public class L1_Player : MonoBehaviour
            heart2.SetActive(false);
            heart3.SetActive(false);
         }
+        score=(coin*50)+(star_coin*150);
+        scoreHUD.text="Score: "+score;
+
     }
     public void goToPause(){
         
