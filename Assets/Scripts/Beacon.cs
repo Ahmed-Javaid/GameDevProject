@@ -18,7 +18,9 @@ public class Beacon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(playerinRange == true)
+        if (Time.timeScale == 0) { return; }
+
+        if (playerinRange == true)
         {
             prompt.SetActive(true);
         }

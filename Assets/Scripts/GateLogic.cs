@@ -6,6 +6,8 @@ public class GateLogic : MonoBehaviour
     public Sprite closedSprite;
     public bool isOpen;
     private SpriteRenderer sp;
+
+    public ScreenManager screens;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,6 +37,7 @@ public class GateLogic : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player" && isOpen)
         {
+            screens.ShowVictory();
             Debug.Log("victory!"); // will replace with victory screen
         }
     }

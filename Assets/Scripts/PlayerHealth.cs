@@ -8,6 +8,8 @@ public class PlayerHealth : MonoBehaviour
     public float I_frames = 1.5f; // Invinsibility Frames after taking damage
     public float I_timer; // Time of invisibility 
 
+    public ScreenManager screens; 
+
     public SpriteRenderer sprite; // to make sprite blink to show Invinsibility
     public Vector3 RespawnPoint;
     private Rigidbody2D rb; 
@@ -106,6 +108,7 @@ public class PlayerHealth : MonoBehaviour
         lives--;
         if (lives <= 0)
         {
+            screens.ShowGameOver();
             Debug.Log("Gameover!");
             return;
         }

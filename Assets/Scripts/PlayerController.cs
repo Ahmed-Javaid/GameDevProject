@@ -56,6 +56,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0) { return; }
+
         moveInput = Input.GetAxisRaw("Horizontal"); // returns -1 or 1 for A/D
 
         if (Input.GetKeyUp(KeyCode.Space)) // for variable height
