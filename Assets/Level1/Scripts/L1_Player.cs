@@ -43,6 +43,11 @@ public class L1_Player : MonoBehaviour
     public AudioSource collision_sound;
     public int score;
     public Text scoreHUD;
+    public GameObject sprout_block;
+    public GameObject sprout_Hidden;
+    public bool sprout_blockjumped;
+    public bool big;
+    public float stomp_height=0.3f;
     // Start is called once before the firsumest execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -51,8 +56,11 @@ public class L1_Player : MonoBehaviour
        coin=0;
        star_coin=0;
        startPosition=transform.position;
+       sprout_blockjumped=false;
        blockJumped=false;
+       big=false;
     }
+
    
     void Update()
     {
@@ -115,6 +123,14 @@ public class L1_Player : MonoBehaviour
         transform.position=startPosition;
         Heart=3;
         rb.linearVelocity=new Vector2(0,0);
+         if(big==true)
+                {
+                    big=false;
+                    scale=rb.transform;
+                    stomp_height=0.3f;
+                    scale.localScale=new Vector3(scale.localScale.x/1.5f,scale.localScale.y/1.5f,1);
+                    rb.transform.localScale=scale.localScale;
+                }
     }
     public void OnMove(InputValue v)
     {
@@ -133,6 +149,7 @@ public class L1_Player : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
+
        if(collision.gameObject==KillArea)
        {
          drown_sound.Play();
@@ -173,6 +190,14 @@ public class L1_Player : MonoBehaviour
             }
             
          }
+         if(collision.gameObject==sprout_Hidden)
+         {
+            big=true;
+            scale=rb.transform;
+            scale.localScale=new Vector3(scale.localScale.x * 1.5f, scale.localScale.y * 1.5f, 1);
+            stomp_height=1f;
+            Destroy(collision.gameObject);
+         }
     }
     private void FixedUpdate()
     {
@@ -204,7 +229,8 @@ public class L1_Player : MonoBehaviour
         }
         if(collision.gameObject.tag=="Enemy")
         {
-            if(this.transform.position.y>collision.transform.position.y+0.3)
+           
+            if(this.transform.position.y>collision.transform.position.y+stomp_height)
             {
                 stomp_block_sound.Play();
                 Destroy(collision.gameObject);
@@ -213,12 +239,23 @@ public class L1_Player : MonoBehaviour
             else
             {
                 collision_sound.Play();
-                Heart=Heart-1;
+              
+                if(big==true)
+                {
+                    big=false;
+                    scale=rb.transform;
+                    stomp_height=0.3f;
+                    scale.localScale=new Vector3(scale.localScale.x/1.5f,scale.localScale.y/1.5f,1);
+                    rb.transform.localScale=scale.localScale;
+                }
+                else
+                {
+                      Heart=Heart-1;
                 if(Heart<=0)
                 {
                     LifeLost();
                 }
-                
+                }
             }
         }
         if(collision.gameObject==star_block && blockJumped==false)
@@ -230,6 +267,24 @@ public class L1_Player : MonoBehaviour
                blockJumped=true;
             }
            
+        }
+        if(collision.gameObject==sprout_block && sprout_blockjumped==false)
+        {
+            if(this.transform.position.y<collision.transform.position.y-0.2)
+            {
+                 stomp_block_sound.Play();   
+               sprout_Hidden.SetActive(true);
+               sprout_blockjumped=true;
+            }
+           
+        }
+        if(collision.gameObject.name.StartsWith("metalBrick") && big==true)
+        {
+            if(this.transform.position.y<collision.transform.position.y-0.2)
+            {
+                 stomp_block_sound.Play();   
+               Destroy(collision.gameObject);
+            }
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
