@@ -1,3 +1,4 @@
+#if false
 using UnityEngine;
 
 public class OrbitDrone : MonoBehaviour
@@ -67,3 +68,4 @@ public class OrbitDrone : MonoBehaviour
         
     }
 }
+#endif

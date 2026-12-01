@@ -7,7 +7,6 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     private bool isJumping;
     public float jumpforce = 12;
-    public float lastTeleportTime = -10f;
 
     private bool jumpcut;
     public float jumpCutMultiplier = 0.5f; // how much of the upward speed is kept when you release Space
@@ -56,8 +55,6 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Time.timeScale == 0) { return; }
-
         moveInput = Input.GetAxisRaw("Horizontal"); // returns -1 or 1 for A/D
 
         if (Input.GetKeyUp(KeyCode.Space)) // for variable height
@@ -74,11 +71,6 @@ public class PlayerController : MonoBehaviour
             }
    
         }
-    }
-
-    public void Bounce(float force)
-    {
-        RB.linearVelocityY = force;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
