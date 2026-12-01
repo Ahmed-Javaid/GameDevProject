@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class L1_Player : MonoBehaviour
 {
-   
+   //for movement and jump related things
     public Rigidbody2D rb;
     public float horizontal;
     public float movespeed;
@@ -15,27 +15,34 @@ public class L1_Player : MonoBehaviour
     Transform scale;
     public Animator animator;
     public PlayerInput playerInput;
+    //heart,life and respown related variables
     public int Heart;
     private Vector3 startPosition;
     public int Life;
+    //special areas in the game
     public GameObject KillArea;
     public GameObject checkpoint;
+    //coins and star coins total count variables
     public int coin;
     public int star_coin;
+    //panels in the game
     public GameObject pause;
     public GameObject resume;
     public GameObject gameover;
     public GameObject victory;
     public GameObject Endlantern;
+    //HUD related variables
     public Text lifeHUD;
     public Text coinHUD;
     public Text starCoinHUD;
     public GameObject heart1;
     public GameObject heart2;
     public GameObject heart3;
+    //variables to implement star coins from blocks
     public GameObject star_block;
     public GameObject star_coinHidden;
     public bool blockJumped;
+    //sounds 
     public AudioSource jump_sound;
     public AudioSource coin_sound;
     public AudioSource stomp_block_sound;
@@ -43,12 +50,15 @@ public class L1_Player : MonoBehaviour
     public AudioSource collision_sound;
     public int score;
     public Text scoreHUD;
+    //variables tp implement sprout logic
     public GameObject sprout_block;
     public GameObject sprout_Hidden;
     public bool sprout_blockjumped;
     public bool big;
+    //how above should pip be form the enemy to stomp and destroy it
     public float stomp_height=0.3f;
     public GameObject sprout_HUD;
+    //variabes to implement coin from blocks logic
     public GameObject coin_block;
     public GameObject coin_Hidden;
     public bool coin_blockjumped;
@@ -63,7 +73,7 @@ public class L1_Player : MonoBehaviour
        sprout_blockjumped=false;
        blockJumped=false;
        big=false;
-         coin_blockjumped=false;
+       coin_blockjumped=false;
     }
 
    
