@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public class VolumeSettings : MonoBehaviour
+public static class VolumeSettings
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static float Music
     {
-        
+        get { return PlayerPrefs.GetFloat("MusicVolume", 0.8f); }
+        set { PlayerPrefs.SetFloat("MusicVolume", value); PlayerPrefs.Save(); }
     }
 
-    // Update is called once per frame
-    void Update()
+    public static float Sfx
     {
-        
+        get { return PlayerPrefs.GetFloat("SfxVolume", 0.8f); }
+        set { PlayerPrefs.SetFloat("SfxVolume", value); PlayerPrefs.Save(); }
     }
 }
