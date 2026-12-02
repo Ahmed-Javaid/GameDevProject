@@ -27,9 +27,10 @@ public class L2GameManager : MonoBehaviour
 
     //clam gate
     public GameObject clamClosed;      
-    public GameObject clamOpen;        
+    public GameObject clamOpen;
 
     //audio
+    public AudioSource ambient;
     public AudioSource music;
     public AudioSource sfx;
     public AudioClip coinSound, pearlSound, hurtSound, helmetSound, winSound, loseSound;
@@ -63,6 +64,12 @@ public class L2GameManager : MonoBehaviour
         checkpoint = player.transform.position;
         music.volume = VolumeSettings.Music;
         UpdateHud();
+        pausePanel.SetActive(false);
+        gameOverPanel.SetActive(false);
+        victoryPanel.SetActive(false);
+        helmetIndicator.SetActive(false);
+        helmetBubble.SetActive(false);
+        clamOpen.SetActive(false);
     }
 
     void Update()
@@ -195,6 +202,7 @@ public class L2GameManager : MonoBehaviour
         Time.timeScale = 0;
         GameProgress.CompleteLevel(2);
         music.Stop();
+        if (ambient != null) ambient.Stop();
         PlaySound(winSound);
         victoryPanel.SetActive(true);
     }
@@ -203,16 +211,20 @@ public class L2GameManager : MonoBehaviour
         gameEnded = true;
         Time.timeScale = 0;
         music.Stop();
+        if (ambient != null) ambient.Stop();
         PlaySound(loseSound);
         gameOverPanel.SetActive(true);
+
     }
 
     //Buttons
     public void Pause() {
+        if (gameEnded) return;
         pausePanel.SetActive(true); 
         Time.timeScale = 0; 
     }
-    public void Resume() { 
+    public void Resume() {
+        if (gameEnded) return;
         pausePanel.SetActive(false); 
         Time.timeScale = 1; 
     }

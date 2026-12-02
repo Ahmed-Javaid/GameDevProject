@@ -831,8 +831,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4294950656
+  m_fontColor: {r: 0, g: 0.7490196, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1840,9 +1840,9 @@ GameObject:
   - component: {fileID: 497857382}
   - component: {fileID: 497857385}
   - component: {fileID: 497857384}
-  - component: {fileID: 497857383}
+  - component: {fileID: 497857386}
   m_Layer: 5
-  m_Name: Lantern
+  m_Name: LanternIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1864,31 +1864,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 32, y: 360}
-  m_SizeDelta: {x: 167.7401, y: 241.69}
+  m_AnchoredPosition: {x: 50, y: 366}
+  m_SizeDelta: {x: 191.35, y: 263.6585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!95 &497857383
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 497857381}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 13f8d152fab517e4facf992a9ae0d956, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &497857384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1911,7 +1889,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 595680380266224586, guid: f002ecdc607310745b96c3d6b921100c, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1927,6 +1905,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 497857381}
   m_CullTransparentMesh: 1
+--- !u!95 &497857386
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497857381}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c94a02955ad6d8f4fb2b82614ebf91e3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &574348897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2241,6 +2241,7 @@ MonoBehaviour:
   victoryPanel: {fileID: 1725381485}
   clamClosed: {fileID: 489852795}
   clamOpen: {fileID: 1558365146}
+  ambient: {fileID: 620712542}
   music: {fileID: 620712539}
   sfx: {fileID: 620712538}
   coinSound: {fileID: 8300000, guid: 6e655003ebc5b494eac3e5853c238ee2, type: 3}
@@ -4324,8 +4325,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac617b58a46a50d4499d0765a6192a95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::L2Dialogue
-  storyPanel: {fileID: 0}
-  storyText: {fileID: 0}
+  storyPanel: {fileID: 412655156}
+  storyText: {fileID: 1486166673}
   lines:
   - Trench is deep with no air vents, and grabbing the Bubble Helmet increases the
     oxygen
@@ -5890,7 +5891,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1486166674
@@ -6649,7 +6650,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1725381486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6663,7 +6664,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.5882353}
+  m_Color: {r: 0.9, g: 0.9, b: 0.9, a: 0.44313726}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6701,9 +6702,9 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 256078315}
-  - {fileID: 497857382}
   - {fileID: 1352852651}
   - {fileID: 1220959741}
+  - {fileID: 497857382}
   m_Father: {fileID: 1975170342}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
