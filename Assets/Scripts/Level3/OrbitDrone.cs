@@ -53,6 +53,7 @@ public class OrbitDrone : MonoBehaviour
             {
                 PlayerController pc = collision.gameObject.GetComponent<PlayerController>();
                 pc.Bounce(10f);
+                pc.LM.AddScore(100);
 
                 Destroy(gameObject);
                 AudioManager.Instance.Play(AudioManager.Instance.stomp);
