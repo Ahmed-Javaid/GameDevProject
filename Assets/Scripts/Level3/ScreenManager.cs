@@ -62,12 +62,14 @@ public class ScreenManager : MonoBehaviour
     {
         Time.timeScale = 0;
         GameOverPanel.SetActive(true);
+        AudioManager.Instance.Play(AudioManager.Instance.gameOver);
     }
 
     public void ShowVictory()
     {
         Time.timeScale = 0;
         VictoryPanel.SetActive(true);
+        AudioManager.Instance.Play(AudioManager.Instance.victory);
     }
 
     public void NextLevel()

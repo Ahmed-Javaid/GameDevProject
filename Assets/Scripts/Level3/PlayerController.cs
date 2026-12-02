@@ -54,6 +54,7 @@ public class PlayerController : MonoBehaviour
             {
                 RB.linearVelocity = new Vector2(RB.linearVelocity.x, jumpforce * bootsJumpMultiplier);
                 isJumping = false;
+                AudioManager.Instance.Play(AudioManager.Instance.jump);
             }
 
             if (bootsTimer > 0 && RB.linearVelocityY < 0) // if pip is falling
@@ -64,6 +65,7 @@ public class PlayerController : MonoBehaviour
             else
                 RB.gravityScale = normalGravity;
 
+
         }
         else
             RB.gravityScale = normalGravity;
@@ -71,6 +73,7 @@ public class PlayerController : MonoBehaviour
         if (isJumping == true)
         {
             RB.linearVelocity = new Vector2(RB.linearVelocity.x, jumpforce);
+            AudioManager.Instance.Play(AudioManager.Instance.jump);
             isJumping = false;
         }
 
@@ -168,6 +171,7 @@ public class PlayerController : MonoBehaviour
         if(collision.gameObject.tag == "Moonboots")
         {
             ActivateMoonBoots();
+            AudioManager.Instance.Play(AudioManager.Instance.bootsOn);
             bootsPickup = collision.gameObject;
             bootsPickup.SetActive(false);
             Invoke("RespawnBoots", 10f);
@@ -177,6 +181,7 @@ public class PlayerController : MonoBehaviour
 
         if(collision.gameObject.tag == "Coin"){
             LM.IncreaseCoins();
+            AudioManager.Instance.Play(AudioManager.Instance.coin);
             Destroy(collision.gameObject);
 
         }

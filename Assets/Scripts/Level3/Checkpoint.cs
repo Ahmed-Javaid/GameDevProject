@@ -29,6 +29,7 @@ public class Checkpoint : MonoBehaviour
                 respawnpoint.RespawnPoint = transform.position;
                 animator.SetTrigger("Activate");
                 flagstatus = true;
+                AudioManager.Instance.Play(AudioManager.Instance.checkpoint);
             }
         }
         

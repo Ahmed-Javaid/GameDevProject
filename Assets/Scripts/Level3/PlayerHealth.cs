@@ -8,7 +8,8 @@ public class PlayerHealth : MonoBehaviour
     public float I_frames = 1.5f; // Invinsibility Frames after taking damage
     public float I_timer; // Time of invisibility 
 
-    public ScreenManager screens; 
+    public ScreenManager screens;
+    public static AudioManager Instance;
 
     public SpriteRenderer sprite; // to make sprite blink to show Invinsibility
     public Vector3 RespawnPoint;
@@ -64,6 +65,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         hearts--;
+        AudioManager.Instance.Play(AudioManager.Instance.hurt);
 
 
         if (hearts <= 0)
@@ -87,6 +89,7 @@ public class PlayerHealth : MonoBehaviour
     public void FellOff()
     {
         hearts--;
+        AudioManager.Instance.Play(AudioManager.Instance.hurt);
 
         if (hearts <= 0)
         {

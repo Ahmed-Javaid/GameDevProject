@@ -9,7 +9,6 @@ public class Level3Manager : MonoBehaviour
     private bool allBeaconsLit;
     private bool gateOpen;
     public GateLogic gate;
-
     public int score;
 
     public int coins;
@@ -36,6 +35,7 @@ public class Level3Manager : MonoBehaviour
         {
             gateOpen = true;
             gate.Open();
+            AudioManager.Instance.Play(AudioManager.Instance.gate);
         }
 
         else if (beaconsLit < 3)
@@ -53,6 +53,7 @@ public class Level3Manager : MonoBehaviour
     public void BeaconLit()
     {
         beaconsLit++;
+        AudioManager.Instance.Play(AudioManager.Instance.beacon);
         if (beaconsLit == 3 && !allBeaconsLit)
         {
             allBeaconsLit = true;
@@ -69,6 +70,7 @@ public class Level3Manager : MonoBehaviour
     public void BeaconUnlit()
     {
         beaconsLit--;
+        AudioManager.Instance.Play(AudioManager.Instance.beacon);
         UpdateGate();
     }
 

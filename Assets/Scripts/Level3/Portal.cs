@@ -3,7 +3,8 @@ using UnityEngine;
 public class Portal : MonoBehaviour
 {
     public Portal linkedPortal;
-    public float cooldown = 0.3f; 
+    public float cooldown = 0.3f;
+    public static AudioManager Instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -36,6 +37,8 @@ public class Portal : MonoBehaviour
             if (Time.time >= player.lastTeleportTime + cooldown) {
                 player.lastTeleportTime = Time.time;
                 rb.position = target;
+                AudioManager.Instance.Play(AudioManager.Instance.portal);
+
             }
          
         }
