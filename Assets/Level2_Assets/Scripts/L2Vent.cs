@@ -16,6 +16,6 @@ public class L2Vent : MonoBehaviour
 
     void OnTriggerStay2D(Collider2D other)
     {
-        if (other.CompareTag("Player")) L2GameManager.Instance.RefillAir(10f * Time.deltaTime);
+        if (other.CompareTag("Player")) L2GameManager.Instance.RefillAir(25f * Time.deltaTime);
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using TMPro;
 
-public class L2Dialogue : MonoBehaviour
+public class L2Story : MonoBehaviour
 {
     public GameObject storyPanel;      
     public TMP_Text storyText;

@@ -7,6 +7,7 @@ public class L2GameManager : MonoBehaviour
 {
     public static L2GameManager Instance;
     //player
+    public float maxAir = 45f; // seconds of air
     public GameObject player;
     //hud
     public GameObject[] hearts;        // Heart1, Heart2, Heart3
@@ -38,7 +39,7 @@ public class L2GameManager : MonoBehaviour
     int coins = 0;
     int pearls = 0;
     int score = 0;
-    float air = 20f;        // seconds of air
+    float air;       
     float helmetTime = 0f;  // time left on the Bubble Helmet
     float safeTime = 0f;    // no damage for a moment after a hit
     Vector3 checkpoint;
@@ -58,6 +59,7 @@ public class L2GameManager : MonoBehaviour
 
     void Start()
     {
+        air = maxAir;
         checkpoint = player.transform.position;
         music.volume = VolumeSettings.Music;
         UpdateHud();
@@ -94,11 +96,11 @@ public class L2GameManager : MonoBehaviour
             air -= Time.deltaTime;
             if (air <= 0)
             {
-                air = 6f;   // a little air back to reach a vent
+                air = maxAir*0.5f;   // half air back to reach a vent
                 LoseHeart();
             }
         }
-        airBar.fillAmount = air / 20f;
+        airBar.fillAmount = air / maxAir;
     }
     //Damage
     public void Damage()   //called by enemies and hazards
@@ -122,7 +124,7 @@ public class L2GameManager : MonoBehaviour
             {
                 // respawn at the checkpoint
                 health = 3;
-                air = 20f;
+                air = maxAir;
                 player.transform.position = checkpoint;
                 player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             }
@@ -157,14 +159,14 @@ public class L2GameManager : MonoBehaviour
     public void StartHelmet()
     {
         helmetTime = 15f;
-        air = 20f;
+        air = maxAir;
         helmetIndicator.SetActive(true);
         helmetBubble.SetActive(true);
         PlaySound(helmetSound);
     }
     public void RefillAir(float amount)
     {
-        air = Mathf.Min(air + amount, 20f);
+        air = Mathf.Min(air + amount, maxAir);
     }
     public void SetCheckpoint(Vector3 position)
     {

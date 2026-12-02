@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3484818100688168214}
   - component: {fileID: 6014643029380913176}
   - component: {fileID: 3887490376886797915}
+  - component: {fileID: 2885867042859069445}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -143,3 +144,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::L2Pickup
   type: 0
+--- !u!95 &2885867042859069445
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6008197588762990844}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 15d9e2359a67b62418d51d0319e3f68e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
