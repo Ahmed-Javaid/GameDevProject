@@ -127,7 +127,6 @@ public class L1_Player : MonoBehaviour
     }
     //Dsplays the pause panel when pause button is pressed
     public void goToPause(){
-        
         Time.timeScale=0;
         pause.SetActive(true);
         resume.SetActive(false);
