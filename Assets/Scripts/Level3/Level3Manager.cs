@@ -1,13 +1,18 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Level3Manager : MonoBehaviour
 {
 
-    private int beaconsLit = 0;
+    public int beaconsLit = 0;
     public GameObject gateOpenText;
     private bool allBeaconsLit;
     private bool gateOpen;
     public GateLogic gate;
+
+    public int score;
+
+    public int coins;
 
   
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -60,9 +65,21 @@ public class Level3Manager : MonoBehaviour
     }
 
 
+
     public void BeaconUnlit()
     {
         beaconsLit--;
         UpdateGate();
+    }
+
+    public void IncreaseCoins()
+    {
+        coins++;
+        score += 10;
+    }
+
+    public void AddScore(int amount)
+    {
+        score += amount;
     }
 }

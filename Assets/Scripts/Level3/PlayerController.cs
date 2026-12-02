@@ -3,6 +3,8 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public float movespeed;
+
+    public Level3Manager LM;
     private Rigidbody2D RB;
     private bool isGrounded;
     private bool isJumping;
@@ -19,7 +21,15 @@ public class PlayerController : MonoBehaviour
     public float bootsTimer;
     public float bootsJumpMultiplier = 1.22f;
     public float bootsFallMultiplier = 0.5f;
-    public float normalGravity; 
+    public float normalGravity;
+
+    private GameObject bootsPickup;
+
+    public SpriteRenderer visual;
+    public Sprite normalSprite;
+    public Sprite bootsSprite; 
+
+
 
 
 
@@ -113,9 +123,14 @@ public class PlayerController : MonoBehaviour
         if (bootsTimer > 0)
         {
             bootsTimer -= Time.deltaTime;
+            visual.sprite = bootsSprite;
 
         }
+        else
+            visual.sprite = normalSprite;
     }
+
+ 
 
     void ActivateMoonBoots()
     {
@@ -143,12 +158,27 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void RespawnBoots()
+    {
+        bootsPickup.SetActive(true);
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.tag == "MoonBoots")
+        if(collision.gameObject.tag == "Moonboots")
         {
             ActivateMoonBoots();
+            bootsPickup = collision.gameObject;
+            bootsPickup.SetActive(false);
+            Invoke("RespawnBoots", 10f);
+
+        }
+
+
+        if(collision.gameObject.tag == "Coin"){
+            LM.IncreaseCoins();
             Destroy(collision.gameObject);
+
         }
     }
 }
