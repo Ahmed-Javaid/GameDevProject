@@ -76,7 +76,7 @@ public class ScreenManager : MonoBehaviour
     public void NextLevel()
     {
         Time.timeScale = 1;
-        //SceneFader.LoadScene("Level4");
+        SceneFader.LoadScene("level4");
         Debug.Log("Level4"); 
     }
 
