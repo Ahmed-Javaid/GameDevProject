@@ -54,7 +54,7 @@ public class ScreenManager : MonoBehaviour
     public void Restart()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneFader.LoadScene(SceneManager.GetActiveScene().name);
 
     }
 
@@ -69,19 +69,21 @@ public class ScreenManager : MonoBehaviour
     {
         Time.timeScale = 0;
         VictoryPanel.SetActive(true);
+        GameProgress.CompleteLevel(3);
         AudioManager.Instance.Play(AudioManager.Instance.victory);
     }
 
     public void NextLevel()
     {
         Time.timeScale = 1;
-        Debug.Log("Next level"); 
+        //SceneFader.LoadScene("Level4");
+        Debug.Log("Level4"); 
     }
 
     public void MainMenu()
     {
         Time.timeScale = 1;
-        Debug.Log("MainMenu");
+        SceneFader.LoadScene("MainMenu");
 
     }
 }
